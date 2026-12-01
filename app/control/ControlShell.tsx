@@ -20,6 +20,9 @@ import {
     Cpu,
     Radio,
     Sparkles,
+    Map,
+    KeyRound,
+    ShieldAlert,
 } from 'lucide-react';
 import { logoutAction } from './auth';
 import type { ControlRole } from '@/lib/control-auth';
@@ -50,9 +53,13 @@ const NAV_ITEMS: NavItem[] = [
     { label: 'Reports', href: '/control/reports', icon: Flag },
 
     { section: 'Reference' },
+    { label: 'Roadmap', href: '/control/docs/roadmap/release-1-1', icon: Map },
     { label: 'Docs', href: '/control/docs', icon: BookOpen },
     { label: 'Audit log', href: '/control/audit', icon: ScrollText },
     { label: 'System', href: '/control/system', icon: Settings },
+
+    { section: 'You' },
+    { label: 'Account', href: '/control/account', icon: KeyRound },
 ];
 
 function cn(...classes: (string | false | null | undefined)[]) {
@@ -80,10 +87,13 @@ function getBreadcrumb(pathname: string): string {
 export default function ControlShell({
     name,
     role,
+    mustChange = false,
     children,
 }: {
     name: string;
     role: ControlRole;
+    /** The session still runs on a seeded (simple) password: show the change-password notice. */
+    mustChange?: boolean;
     children: React.ReactNode;
 }) {
     const pathname = usePathname();
@@ -218,6 +228,17 @@ export default function ControlShell({
                         <CommandPalette />
                     </div>
                 </header>
+
+                {mustChange && pathname !== '/control/account' ? (
+                    <Link
+                        href="/control/account"
+                        className="flex items-center gap-2 px-4 sm:px-6 py-2 text-sm bg-[#B8860B]/[0.08] border-b border-[#B8860B]/30"
+                        style={{ color: 'var(--ch-fg)' }}
+                    >
+                        <ShieldAlert className="w-4 h-4 text-[#8A6508]" />
+                        <span>Your password was set up for you. <span className="underline font-medium">Change it now</span> — it takes a minute.</span>
+                    </Link>
+                ) : null}
 
                 <main className="flex-1 overflow-y-auto p-4 sm:p-6">
                     {children}

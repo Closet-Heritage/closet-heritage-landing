@@ -26,6 +26,8 @@ export type ControlRole = 'owner' | 'engineer';
 export interface ControlSession {
     role: ControlRole;
     name: string;
+    /** True until a seeded (simple) password has been changed on /control/account. */
+    mustChange?: boolean;
     /** issued-at, ms */
     iat: number;
     /** expiry, ms */

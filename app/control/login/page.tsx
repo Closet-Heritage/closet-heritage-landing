@@ -102,8 +102,7 @@ function ControlLoginInner() {
             </form>
 
             <p className="text-[11px] text-center mt-6" style={{ color: 'var(--ch-sidebar-fg-muted)' }}>
-                Password lives in the <code style={{ color: 'var(--ch-sidebar-fg)' }}>CONTROL_PASSWORD</code> env var.
-                Role is assigned server-side by name.
+                Your first name and your password. Forgotten it? Ask Ryan to reset it.
             </p>
         </Shell>
     );

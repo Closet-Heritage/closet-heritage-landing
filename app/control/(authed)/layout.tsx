@@ -19,7 +19,7 @@ export default async function AuthedLayout({ children }: { children: React.React
         redirect('/control/login');
     }
     return (
-        <ControlShell name={session.name} role={session.role}>
+        <ControlShell name={session.name} role={session.role} mustChange={!!session.mustChange}>
             {children}
         </ControlShell>
     );

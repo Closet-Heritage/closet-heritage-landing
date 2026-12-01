@@ -1,7 +1,10 @@
 ---
-title: Starter wardrobe
-sub: Persona pick + Home banner + read-only contract
+title: Starter wardrobe (retired)
+sub: Replaced on 27 Nov 2026 by the clothing library and try-on models
 ---
+
+> **Retired in release 1.1.** The persona pick, the nine demo pieces, the Home banner, the "Starter" chips and the read-only rules are gone from the app. What survives: the four persona photos, now the **try-on models** (`lib/try-on-subject.ts`), and the `starter_avatar_persona_id` profile column, which now stores the chosen model. Backend routes and the `starter_clothing_skus` table remain until 1.2 and are unused by the app. The text below describes the June behaviour for reference.
+
 
 Optional onboarding step (step 4 of 7) that seeds a curated 9-piece wardrobe into a new user's closet so they can explore outfit planning immediately. Also surfaces as a Home banner for existing users with fewer than 3 self-uploaded items.
 

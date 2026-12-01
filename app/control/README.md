@@ -29,8 +29,10 @@ openssl rand -hex 32
 
 ## Auth
 
-- Login: `/control/login`. Enter your **name** and the shared `CONTROL_PASSWORD`.
-- **Role is assigned server-side** by name via `roleForName()` in `lib/control-auth.ts`. Not selectable from the form. Current mapping: Patience → `owner` (CEO), Ryan → `engineer` (CTO), anyone else → `engineer`. Matching is case-insensitive and uses just the first token (so "Patience Boateng" still maps to owner).
+- Login: `/control/login`. Enter your **first name** and **your own password**.
+- **Per-person accounts** (since 1 Dec 2026) live in the `control_users` table (backend migration 009): PBKDF2-SHA256 hashes (`lib/control-password.ts`), role on the row, 8 wrong attempts → 15-minute lock. Change your password at `/control/account`; seeded passwords show a notice until changed.
+- Create or reset a login: `cd closet-heritage-landing && npx tsx scripts/seed-control-users.mts <name> <password>` (needs `.env.local` with the service-role key). Both founders: `CONTROL_SEED_PASSWORDS="patience:…,ryan:…" npx tsx scripts/seed-control-users.mts`.
+- **Fallback:** a name with no row still accepts the shared `CONTROL_PASSWORD`, with the role from `roleForName()` in `lib/control-auth.ts` (Patience → `owner`, Ryan → `engineer`, anyone else → `engineer`). Remove the fallback once both founders have personal passwords.
 - Cookie: `ch_control_token` — HMAC-signed session, 7-day TTL, embeds `role`, `name`, `iat`, `exp`, and a session version.
 - Middleware in `middleware.ts` gates every `/control/*` route except `/control/login`.
 

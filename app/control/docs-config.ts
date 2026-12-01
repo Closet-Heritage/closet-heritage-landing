@@ -22,6 +22,16 @@ export type DocSection = {
 
 export const DOCS_TOC: DocSection[] = [
     {
+        id: 'roadmap',
+        title: 'Roadmap & releases',
+        docs: [
+            { slug: 'release-1-1', title: 'Release 1.1', sub: 'Status, what ships, timeline, open questions' },
+            { slug: 'whats-new-1-1', title: 'What is new in the app', sub: 'Screen-by-screen walk-through for testing' },
+            { slug: 'decisions', title: 'Decisions log', sub: 'Dated product and technical decisions' },
+            { slug: 'design-standard', title: 'Design standard', sub: 'The 20 rules, in short' },
+        ],
+    },
+    {
         id: 'getting-started',
         title: 'Getting Started',
         docs: [
@@ -74,7 +84,7 @@ export const DOCS_TOC: DocSection[] = [
             { slug: 'sharing', title: 'Sharing & comments', sub: 'Public outfits + moderation' },
             { slug: 'payments-coins', title: 'Payments & coins', sub: 'RevenueCat + Paystack + coin economy' },
             { slug: 'referrals', title: 'Referrals & promo codes', sub: 'Ambassador + gift codes' },
-            { slug: 'starter-wardrobe', title: 'Starter wardrobe', sub: 'Persona-pick + banner' },
+            { slug: 'starter-wardrobe', title: 'Starter wardrobe (retired)', sub: 'Replaced by the library + models' },
         ],
     },
     {
@@ -86,6 +96,7 @@ export const DOCS_TOC: DocSection[] = [
             { slug: 'refund-payment', title: 'Refund a payment', sub: 'Paystack + RevenueCat' },
             { slug: 'tryon-failure', title: 'Investigate a try-on failure', sub: 'Log traces + Gemini status' },
             { slug: 'reported-comment', title: 'Handle a reported comment', sub: 'Moderation queue' },
+            { slug: 'library-requests', title: 'Handle a library request', sub: '"Ask us to add it" → catalog' },
         ],
     },
     {
